@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Web build output
+dist/
+
+# Environment files (keep the example)
+.env
+.env.*
+!.env.example
+
+# Compiled app builds (share via GitHub Releases instead)
+*.apk
+*.aab
+
+# Signing keys - never commit
+*.jks
+*.keystore
+
+# Android / Gradle generated files
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/app/src/main/assets/public/
+android/captures/
+
+# Editor / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
