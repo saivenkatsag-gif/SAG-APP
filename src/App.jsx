@@ -3284,21 +3284,17 @@ export default function App() {
       return false; // not handled → let Capacitor exit the app
     };
 
-    // Register Capacitor listener if available
-    const registerCapacitor = async () => {
-      try {
-        const { App: CapApp } = await import("@capacitor/app");
-        capacitorListener = await CapApp.addListener("backButton", ({ canGoBack }) => {
-          const handled = handleBackAction();
-          if (!handled) {
-            CapApp.exitApp();
-          }
-        });
-      } catch {
-        // @capacitor/app not available (web browser) — fall through to popstate strategy
-      }
-    };
-    registerCapacitor();
+    // Register Capacitor listener if running inside Android WebView
+    // window.Capacitor is injected by the native bridge — no npm package needed
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+      const CapApp = window.Capacitor.Plugins.App;
+      CapApp.addListener("backButton", () => {
+        const handled = handleBackAction();
+        if (!handled) {
+          CapApp.exitApp();
+        }
+      }).then(listener => { capacitorListener = listener; }).catch(() => {});
+    }
 
     // ── Strategy 2: Browser popstate sentinel (web + PWA fallback) ──
     // Push a sentinel entry so popstate fires on back press in non-Capacitor envs.
